@@ -1,0 +1,753 @@
+{
+  "createdAt": "2026-12-03T05:57:47.052Z",
+  "base": "http://localhost:4000",
+  "slug": "shreenath-jewellers",
+  "shopId": "6afefcfc84364815f1035168",
+  "entitlements": {
+    "tryOn": false,
+    "cast": false,
+    "homeTry": false,
+    "contentPages": false,
+    "orderNotifications": false
+  },
+  "bodyPartByCategory": {},
+  "categories": [
+    {
+      "id": "6b0bfc3da9ed26c709f79bf0",
+      "name": "Batan Tops",
+      "making_per_g": 0,
+      "hadCustomFields": true
+    },
+    {
+      "id": "6b0a997da9ed26c709f781ad",
+      "name": "Casting tops",
+      "making_per_g": 0,
+      "hadCustomFields": true
+    },
+    {
+      "id": "6b05272ba9ed26c709f71cdc",
+      "name": "Chain",
+      "making_per_g": 0,
+      "hadCustomFields": true
+    },
+    {
+      "id": "6b095d5ea9ed26c709f74ab7",
+      "name": "Earring",
+      "making_per_g": 0,
+      "hadCustomFields": true
+    },
+    {
+      "id": "6b098b91a9ed26c709f763b5",
+      "name": "Fancy Tops",
+      "making_per_g": 0,
+      "hadCustomFields": true
+    },
+    {
+      "id": "6b0abfd2a9ed26c709f789a8",
+      "name": "J Tops",
+      "making_per_g": 0,
+      "hadCustomFields": true
+    },
+    {
+      "id": "6b096280a9ed26c709f74eed",
+      "name": "Kalkatti tops",
+      "making_per_g": 0,
+      "hadCustomFields": true
+    }
+  ],
+  "products": [
+    {
+      "id": "6b0c030aa9ed26c709f79f3d",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0c0253a9ed26c709f79ee1",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0c01ada9ed26c709f79e80",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0c0132a9ed26c709f79e1c",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0c00b3a9ed26c709f79dab",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bfffda9ed26c709f79d21",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bff32a9ed26c709f79cac",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bfb41a9ed26c709f79ac8",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bfb08a9ed26c709f79a64",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bfacba9ed26c709f79a1d",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bfa82a9ed26c709f799d4",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bfa36a9ed26c709f7998d",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bf98ca9ed26c709f798f2",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0bf8b0a9ed26c709f7987e",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0ac5c1a9ed26c709f78c14",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0ac50ba9ed26c709f78b7b",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0ac0dba9ed26c709f78a60",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0ac02ea9ed26c709f789da",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0abe69a9ed26c709f78851",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0abd9aa9ed26c709f787c6",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0abcb2a9ed26c709f78713",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0abbe9a9ed26c709f786a9",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0abb5ba9ed26c709f78643",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a9c9aa9ed26c709f783b8",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a9bf3a9ed26c709f78330",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a9afaa9ed26c709f78281",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a9575a9ed26c709f77f70",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a94e9a9ed26c709f77f10",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a8f4ca9ed26c709f77e1a",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a8e3aa9ed26c709f77da9",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a8dcaa9ed26c709f77d50",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a8d42a9ed26c709f77ce1",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a8ce5a9ed26c709f77c84",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a8c17a9ed26c709f77bfb",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a823da9ed26c709f77987",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a819ba9ed26c709f77924",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a8083a9ed26c709f778a0",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a7fa6a9ed26c709f77808",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a7ef0a9ed26c709f7777e",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a7e14a9ed26c709f776a3",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a7d89a9ed26c709f7763b",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a7c70a9ed26c709f77580",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a7b1da9ed26c709f774a2",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a78e8a9ed26c709f773cf",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a77d4a9ed26c709f77331",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a76c2a9ed26c709f77254",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a6c6fa9ed26c709f77154",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a6b98a9ed26c709f770df",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0a6ae1a9ed26c709f77061",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098e0ca9ed26c709f76647",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098da4a9ed26c709f765e8",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098d44a9ed26c709f76584",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098cc8a9ed26c709f764ee",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098c3fa9ed26c709f7646d",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0989d1a9ed26c709f76302",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098937a9ed26c709f76294",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0988d3a9ed26c709f76216",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098852a9ed26c709f76198",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0987b6a9ed26c709f7610d",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098717a9ed26c709f76066",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b098692a9ed26c709f75fdf",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b09861ea9ed26c709f75f49",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b09856ca9ed26c709f75ec9",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b0984eca9ed26c709f75e7b",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097f9ea9ed26c709f75d06",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097ed8a9ed26c709f75c35",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097e39a9ed26c709f75bc7",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097d9ca9ed26c709f75b4d",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097ccaa9ed26c709f75ab7",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097a6ba9ed26c709f7599a",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097644a9ed26c709f75861",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b097455a9ed26c709f75664",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "id": "6b05295ba9ed26c709f71dd0",
+      "tryOn": {
+        "enabled": false,
+        "bodyPart": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    }
+  ],
+  "homeTry": {
+    "schedule": []
+  },
+  "homeTryCities": [],
+  "notifications": null,
+  "antrykSms": null,
+  "createdPages": [
+    {
+      "id": "6b1105039e33f2f9236e9c5e",
+      "path": "about-us"
+    },
+    {
+      "id": "6b1105039e33f2f9236e9c65",
+      "path": "contact"
+    },
+    {
+      "id": "6b1105039e33f2f9236e9c6c",
+      "path": "shipping-and-delivery"
+    },
+    {
+      "id": "6b1105039e33f2f9236e9c73",
+      "path": "returns-and-exchange"
+    },
+    {
+      "id": "6b1105039e33f2f9236e9c7a",
+      "path": "privacy-policy"
+    },
+    {
+      "id": "6b1105039e33f2f9236e9c81",
+      "path": "terms"
+    },
+    {
+      "id": "6b1105039e33f2f9236e9c88",
+      "path": "faq"
+    }
+  ]
+}

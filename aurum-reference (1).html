@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum – Gold jewellery, tried on at home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* DESIGN TOKENS (final: Emerald and gold) – copy into tailwind.config / globals.css */
+:root{--ivory:#FBFAF6;--paper:#fff;--ink:#1C1B18;--muted:#6B685F;--green:#123B34;--green-2:#1E5248;--gold:#B8892B;--gold-soft:#EBDDB6;--line:#E7E2D3;--ph1:#f6f1e2;--ph2:#eadfc3;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--r-sm:6px;--r-md:12px;--max:1200px}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.6}
+svg{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.5vw,4.2rem)}h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}h3{font-size:1.25rem}
+small,.mut{color:var(--muted)}
+.rate{background:var(--green);color:var(--gold-soft);font-size:.8rem;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:66px;position:relative}
+.logo{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--green)}
+nav{display:none;gap:24px;font-size:.92rem;margin-left:10px}nav a:hover,nav a.on{color:var(--gold)}
+nav.open{display:flex;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:var(--ivory);padding:16px 20px;border-bottom:1px solid var(--line);gap:14px}
+.tools{margin-left:auto;display:flex;gap:8px}
+.icon{width:42px;height:42px;border:1px solid var(--line);background:var(--paper);border-radius:50%;display:grid;place-items:center;position:relative}
+.cnt{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:.7rem;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+@media(min-width:900px){nav{display:flex}.menu{display:none}}
+.btn{padding:13px 24px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:600;font-size:.95rem;display:inline-block;text-align:center}
+.btn.alt{background:transparent;color:var(--green)}.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.full{width:100%}
+.btn:hover{filter:brightness(1.08)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* hero */
+.hero{display:grid;gap:36px;padding:44px 0 56px;align-items:center}.hero p{color:var(--muted);max-width:46ch;margin:18px 0 26px;font-size:1.05rem}
+.demo{position:relative;aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;background:radial-gradient(circle at 50% 38%,#f1d9c8 0 14%,transparent 14.5%),radial-gradient(ellipse at 50% 72%,#e4c3ad 0 30%,transparent 30.5%),linear-gradient(160deg,#d9cdb4,#b9a98a)}
+.drop{position:absolute;left:34%;top:47%;width:22px;height:46px;border-radius:50% 50% 60% 60%;background:linear-gradient(140deg,#f6dc8c,#b8892b);box-shadow:0 4px 8px rgba(0,0,0,.25)}.drop.r{left:auto;right:34%}
+.tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-size:.8rem}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr .9fr;padding:72px 0 80px}}
+.trust{border-block:1px solid var(--line);background:var(--paper)}
+.trust ul{list-style:none;padding:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:.9rem}
+.trust b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--green)}
+@media(min-width:800px){.trust ul{grid-template-columns:repeat(4,1fr)}}
+.sec{padding:60px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.band{background:var(--green);color:#fff;padding:60px 0}.steps{display:grid;gap:22px;margin-top:28px}
+.step{border-top:1px solid var(--green-2);padding-top:14px}.step p{color:#c9d8d3;font-size:.95rem}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1100px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(150deg,var(--ph1),var(--ph2));position:relative;color:var(--gold)}
+.ph svg{width:46%}.badge{position:absolute;top:10px;left:10px;font-size:.72rem;background:var(--green);color:#fff;padding:3px 10px;border-radius:999px}
+.info{padding:14px;display:flex;flex-direction:column;gap:3px;flex:1}.price{font-weight:600}
+.try{margin-top:8px;border:1px solid var(--gold);background:transparent;color:var(--green);border-radius:var(--r-sm);padding:9px;font-weight:600;font-size:.86rem}.try:hover{background:var(--gold-soft)}
+/* shop */
+.crumb{font-size:.85rem;color:var(--muted);padding:22px 0 8px}.crumb a:hover{color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:8px 18px;border:1px solid var(--line);background:var(--paper);border-radius:999px;font-size:.88rem}
+.chip[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.shop{display:grid;gap:26px;padding-bottom:70px}@media(min-width:900px){.shop{grid-template-columns:240px 1fr}}
+.fside{display:none}@media(min-width:900px){.fside{display:block;position:sticky;top:90px;align-self:start}.fopen{display:none}}
+.fg{border-bottom:1px solid var(--line);padding:14px 0}.fg h3{font-size:1.1rem;margin-bottom:8px}
+.fg label{display:flex;gap:8px;align-items:center;font-size:.92rem;padding:3px 0}.fg input[type=range]{width:100%;accent-color:var(--green)}
+.tb{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+select,input[type=text]{font:inherit;color:var(--ink);padding:9px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tags button{border:1px solid var(--gold);background:var(--gold-soft);border-radius:999px;padding:4px 12px;font-size:.8rem}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}.empty h3{color:var(--ink);margin-bottom:8px}
+/* product */
+.pd{display:grid;gap:28px;padding-bottom:50px}@media(min-width:900px){.pd{grid-template-columns:1.05fr .95fr;gap:48px}.gal{position:sticky;top:90px;align-self:start}}
+.main{aspect-ratio:1;border-radius:var(--r-md);display:grid;place-items:center;color:var(--gold);position:relative;overflow:hidden}.main svg{width:50%}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.th{aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r-sm);background:linear-gradient(150deg,var(--ph1),var(--ph2));font-size:.74rem;color:var(--muted)}.th[aria-pressed=true]{border:2px solid var(--gold)}
+.big{font-size:1.9rem;font-weight:600}
+.bk{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0 14px}.bk td{padding:6px 0;border-bottom:1px solid var(--line)}.bk td:last-child{text-align:right}.bk tr:last-child td{font-weight:600;border:0}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;margin:16px 0}
+.box.g{border-color:var(--gold);background:linear-gradient(160deg,#fff,#fbf5e3)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ticks{list-style:none;padding:0;display:grid;gap:6px;font-size:.9rem;margin:14px 0}.ticks li:before{content:"✓ ";color:var(--green);font-weight:700}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);font-size:.92rem;margin-top:8px}
+.pairs{display:grid;gap:16px;margin-top:20px}@media(min-width:800px){.pairs{grid-template-columns:repeat(3,1fr)}}
+.sbar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:25}
+@media(min-width:800px){.sbar{display:none}}
+/* cart */
+.cart{display:grid;gap:26px;padding-bottom:70px}@media(min-width:900px){.cart{grid-template-columns:1.5fr 1fr}.sum{position:sticky;top:90px;align-self:start}}
+.li{display:grid;grid-template-columns:84px 1fr auto;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-bottom:12px;align-items:center}
+.li .ph{aspect-ratio:1;border-radius:var(--r-sm)}.li .ph svg{width:55%}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.qty button{width:32px;height:32px;border:0;background:var(--paper)}.qty span{min-width:30px;text-align:center;line-height:32px}
+.lnk{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.82rem;padding:0}
+.opt{display:flex;gap:10px;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;margin-bottom:8px;font-size:.9rem;align-items:flex-start}.opt input{margin-top:5px;accent-color:var(--green)}
+.opt:has(input:checked){border-color:var(--gold);background:#fbf5e3}
+/* dialogs */
+dialog{border:0;border-radius:var(--r-md);padding:0;width:min(920px,94vw);background:var(--paper);color:var(--ink)}dialog::backdrop{background:rgba(18,59,52,.55)}
+.modal{display:grid}.modal .side{padding:22px;display:flex;flex-direction:column;gap:12px}@media(min-width:760px){.modal{grid-template-columns:1fr 1fr}}
+.upload{border:1.5px dashed var(--gold);border-radius:var(--r-md);padding:24px;text-align:center;color:var(--muted);font-size:.92rem}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border:1px solid var(--line);background:var(--ivory);border-radius:var(--r-sm)}.seg [aria-pressed=true]{background:var(--green);color:#fff}
+.note{font-size:.78rem;color:var(--muted)}
+.cmp{position:relative;min-height:340px;height:100%;background:linear-gradient(160deg,#d9cdb4,#b9a98a);overflow:hidden}
+.cmp .after{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#f1d9c8 0 15%,transparent 15.5%),radial-gradient(ellipse at 50% 76%,#e4c3ad 0 32%,transparent 32.5%),linear-gradient(160deg,#d9cdb4,#b9a98a);clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .after .drop{top:44%}.cmp input{position:absolute;left:10%;right:10%;bottom:16px;width:80%;accent-color:var(--gold)}
+.spin{width:40px;height:40px;border:3px solid var(--gold-soft);border-top-color:var(--gold);border-radius:50%;margin:0 auto 12px}
+@media(prefers-reduced-motion:no-preference){.spin{animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}.btn,.try,.card{transition:.2s}.card:hover{box-shadow:0 10px 26px rgba(28,27,24,.08)}}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.88rem;display:none;z-index:50}
+footer{padding:40px 0 90px;color:var(--muted);font-size:.88rem}footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="rate">Sample 22K gold rate: ₹11,500 / g · replace with your live rate API</div>
+<header><div class="wrap bar">
+  <button class="icon menu" aria-label="Menu" data-menu>☰</button>
+  <a class="logo" href="#/">Aurum</a>
+  <nav id="nav" aria-label="Main"><a href="#/shop?c=Earrings">Earrings</a><a href="#/shop?c=Necklaces">Necklaces</a><a href="#/shop?c=Rings">Rings</a><a href="#/shop?c=Bangles">Bangles</a><a href="#/shop">All jewellery</a><a href="#/previews">My previews</a></nav>
+  <div class="tools"><a class="icon" href="#/previews" aria-label="My previews">♡</a><a class="icon" href="#/cart" aria-label="Cart">🛍<span class="cnt" id="cc">0</span></a></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap"><span class="logo" style="font-size:1.4rem">Aurum</span><span>Shipping · Returns · Hallmark guide · Ring and chain sizer · Contact</span><span>© Aurum Jewellers</span></div></footer>
+<dialog id="fsheet" aria-label="Filters"><div style="padding:20px"><div class="row" style="justify-content:space-between"><h3>Filters</h3><button class="lnk" data-fclose>Close</button></div><div id="fs"></div><button class="btn full" data-fclose style="margin-top:14px">Show results</button></div></dialog>
+<dialog id="tryon" aria-labelledby="tt"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const RATE=11500,MK=.12,GST=.03,$=s=>document.querySelector(s),app=$("#app");
+const fm=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const P=[
+{id:1,n:"Temple drop earrings",c:"Earrings",pu:22,w:8.2,o:"Festive",b:"Bestseller",pair:[3,6]},
+{id:2,n:"Peacock jhumka",c:"Earrings",pu:22,w:11.5,o:"Bridal",pair:[7,3]},
+{id:3,n:"Rope chain necklace",c:"Necklaces",pu:22,w:24,o:"Everyday",pair:[1,5]},
+{id:4,n:"Solitaire-set ring",c:"Rings",pu:18,w:4.1,o:"Gifting",b:"New",pair:[6,1]},
+{id:5,n:"Classic kada bangle",c:"Bangles",pu:22,w:32,o:"Festive",pair:[3,1]},
+{id:6,n:"Floral stud earrings",c:"Earrings",pu:22,w:3.4,o:"Everyday",pair:[3,4]},
+{id:7,n:"Layered haar",c:"Necklaces",pu:22,w:48,o:"Bridal",b:"Bridal",pair:[2,5]},
+{id:8,n:"Plain band ring",c:"Rings",pu:22,w:5,o:"Everyday",pair:[6,5]}];
+const IC={Earrings:'<path d="M8 3v3M16 3v3"/><path d="M8 6c-2 2-2 5 0 7 2-2 2-5 0-7zM16 6c-2 2-2 5 0 7 2-2 2-5 0-7z"/>',Necklaces:'<path d="M4 5c0 9 4 14 8 14s8-5 8-14"/><circle cx="12" cy="19.5" r="1.6"/>',Rings:'<circle cx="12" cy="14" r="6"/><path d="M9 5l3 3 3-3-1.5-2h-3z"/>',Bangles:'<ellipse cx="12" cy="12" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="6" ry="3.2"/>'};
+const icon=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9">${IC[c]}</svg>`;
+const calc=(p,mk=MK)=>{const g=p.w*RATE*p.pu/22,m=g*mk,t=(g+m)*GST;return{g,m,t,tot:g+m+t}};
+const get=id=>P.find(p=>p.id==id),PART={Earrings:"Ear",Necklaces:"Neck",Rings:"Hand",Bangles:"Hand"};
+let cart=[],saved=[],F={cat:"All",pu:[],oc:[],max:700000,sort:"feat"},TF={};
+const card=p=>`<article class="card"><a class="ph" href="#/p/${p.id}" aria-label="${p.n}">${p.b?`<span class="badge">${p.b}</span>`:""}${icon(p.c)}</a><div class="info"><h3><a href="#/p/${p.id}">${p.n}</a></h3><small>${p.pu}K · ${p.w} g</small><span class="price">${fm(calc(p).tot)}</span><button class="try" data-try="${p.id}">Try it on</button></div></article>`;
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
+function badge(){$("#cc").textContent=cart.reduce((a,b)=>a+b.q,0)}
+/* ---------- pages ---------- */
+function home(){return `<section class="wrap hero"><div><h1>See it on you, before it reaches your door.</h1><p>Hallmarked gold jewellery, delivered insured to your home. Preview any piece on your own photo, then try the real thing in your living room.</p><div class="btns"><a class="btn" href="#/shop">Shop the collection</a><button class="btn alt" data-try="1">Try one on</button></div></div><div class="demo" role="img" aria-label="Earrings previewed on a portrait"><span class="drop"></span><span class="drop r"></span><span class="tag">AI preview · your photo</span></div></section>
+<div class="trust"><div class="wrap"><ul><li><b>BIS hallmarked</b>Purity certificate with every order</li><li><b>Insured delivery</b>Open-box check at your door</li><li><b>Try at home</b>Free, no obligation</li><li><b>Lifetime exchange</b>Transparent making charges</li></ul></div></div>
+<section class="sec wrap"><div class="head"><h2>Bestsellers</h2><a class="btn alt" href="#/shop">View all</a></div><div class="grid g4">${P.slice(0,4).map(card).join("")}</div></section>
+<section class="band"><div class="wrap"><h2>Try at home in three steps</h2><div class="steps"><div class="step"><h3>Shortlist</h3><p>Add pieces to your cart. Preview each on your photo and cast it to your TV to decide with family.</p></div><div class="step"><h3>Book a slot</h3><p>Pick a day and time. A verified agent brings the pieces insured and sealed.</p></div><div class="step"><h3>Try and decide</h3><p>Wear them, compare, keep what you love. Pay only for what you keep.</p></div></div></div></section>`}
+function fpanel(){const ck=(k,v,l)=>`<label><input type="checkbox" data-f="${k}" value="${v}"> ${l}</label>`;return `<div class="fg"><h3>Purity</h3>${ck("pu",22,"22K")}${ck("pu",18,"18K")}</div><div class="fg"><h3>Occasion</h3>${["Everyday","Festive","Bridal","Gifting"].map(o=>ck("oc",o,o)).join("")}</div><div class="fg"><h3>Price up to <span data-pv></span></h3><input type="range" data-f="max" min="20000" max="700000" step="10000" aria-label="Maximum price"></div>`}
+function shop(){const cats=["All","Earrings","Necklaces","Rings","Bangles"];return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / Shop</div><h2>The collection</h2><div class="chips" role="group" aria-label="Category">${cats.map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div>
+<div class="shop"><aside class="fside" aria-label="Filters">${fpanel()}<button class="lnk" data-clear style="margin-top:12px">Clear all filters</button></aside><div><div class="tb"><span id="cnt" class="mut"></span><div class="row"><button class="btn alt fopen" data-fopen style="padding:8px 18px">Filters</button><select data-f="sort" aria-label="Sort"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="wt">Weight: light first</option></select></div></div><div class="tags" id="tags"></div><div id="g"></div></div></div></div>`}
+function list(){let l=P.filter(p=>(F.cat=="All"||p.c==F.cat)&&(!F.pu.length||F.pu.includes(String(p.pu)))&&(!F.oc.length||F.oc.includes(p.o))&&calc(p).tot<=F.max);
+if(F.sort=="low")l.sort((a,b)=>calc(a).tot-calc(b).tot);if(F.sort=="high")l.sort((a,b)=>calc(b).tot-calc(a).tot);if(F.sort=="wt")l.sort((a,b)=>a.w-b.w);return l}
+function upd(){const l=list();$("#cnt").textContent=l.length+" pieces";
+$("#g").innerHTML=l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty"><h3>Nothing matches these filters</h3><p>Try a higher price or remove a filter.</p><button class="btn alt" data-clear style="margin-top:14px">Clear all filters</button></div>`;
+const t=[...F.pu.map(v=>["pu",v,v+"K"]),...F.oc.map(v=>["oc",v,v])];if(F.max<700000)t.push(["max","","Up to "+fm(F.max)]);
+$("#tags").innerHTML=t.map(x=>`<button data-rmf="${x[0]}:${x[1]}">${x[2]} ✕</button>`).join("");
+document.querySelectorAll("[data-pv]").forEach(e=>e.textContent=fm(F.max));
+document.querySelectorAll("[data-f]").forEach(e=>{const k=e.dataset.f;if(e.type=="checkbox")e.checked=F[k].includes(e.value);else e.value=F[k]});
+document.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat==F.cat))}
+let G=0;
+function product(id){const p=get(id);if(!p)return `<div class="wrap empty"><h3>Piece not found</h3><a class="btn" href="#/shop">Back to shop</a></div>`;const c=calc(p),pr=p.pair.map(get);
+const set=[p,...pr],setTot=set.reduce((a,x)=>a+calc(x).tot,0),setSave=set.slice(1).reduce((a,x)=>a+calc(x).m*.2,0);
+const size=p.c=="Rings"?`<label class="mut" for="sz">Ring size</label> <select id="sz">${[10,12,14,16,18,20].map(s=>`<option>${s}</option>`).join("")}</select>`:p.c=="Bangles"?`<label class="mut" for="sz">Bangle size</label> <select id="sz">${["2.2","2.4","2.6","2.8"].map(s=>`<option>${s}</option>`).join("")}</select>`:"";
+return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / <a href="#/shop?c=${p.c}">${p.c}</a> / ${p.n}</div>
+<div class="pd"><div class="gal"><div class="main ph" id="main">${p.b?`<span class="badge">${p.b}</span>`:""}${icon(p.c)}<span class="tag" id="cap">Front view</span></div><div class="thumbs">${["Front view","Side view","Close-up","Worn on model"].map((t,i)=>`<button class="th" data-g="${i}" data-t="${t}" aria-pressed="${i==0}">${t}</button>`).join("")}</div></div>
+<div><h1 style="font-size:clamp(2rem,4vw,3rem)">${p.n}</h1><p class="mut">${p.pu}K gold · ${p.w} g · BIS hallmarked</p>
+<div class="big" style="margin-top:14px">${fm(c.tot)}</div><small>Inclusive of making charges and GST. Price follows today’s gold rate.</small>
+<table class="bk" aria-label="Price breakdown"><tr><td>Gold (${p.pu}K, ${p.w} g)</td><td>${fm(c.g)}</td></tr><tr><td>Making charges (12%)</td><td>${fm(c.m)}</td></tr><tr><td>GST (3%)</td><td>${fm(c.t)}</td></tr><tr><td>Total</td><td>${fm(c.tot)}</td></tr></table>
+${size?`<div class="row" style="margin-bottom:14px">${size}</div>`:""}
+<div class="box g"><h3>See it on you first</h3><p class="mut" style="font-size:.9rem;margin:4px 0 12px">Upload a photo for an AI preview of your ${PART[p.c].toLowerCase()}, or cast the photos to your TV.</p><div class="row"><button class="btn gold" data-try="${p.id}">Try it on</button><button class="btn alt" data-cast>Cast to TV</button></div></div>
+<div class="btns"><button class="btn" style="flex:1" data-add="${p.id}">Add to cart</button></div>
+<p class="note" style="margin-top:8px">Choose free home try-on at checkout. Pay only for what you keep.</p>
+<ul class="ticks"><li>Hallmark certificate included</li><li>Insured delivery with open-box check</li><li>30-day exchange, lifetime buyback value</li></ul>
+<div class="row"><input type="text" id="pin" placeholder="Delivery pincode" inputmode="numeric" maxlength="6" aria-label="Pincode"><button class="btn alt" data-pin style="padding:10px 18px">Check</button></div>
+<p class="note" style="margin:10px 0 18px">Tried on 1,240 times this month (sample figure).</p>
+<details open><summary>Details</summary><p>Purity ${p.pu}K · Weight ${p.w} g · Occasion: ${p.o}. Finish and stone details come from your catalogue API.</p></details><details><summary>Hallmark and certificate</summary><p>Every piece carries a BIS hallmark and ships with a purity certificate.</p></details><details><summary>Delivery, exchange and returns</summary><p>Insured delivery in 3–5 days. 30-day exchange. Lifetime buyback at the day’s gold rate.</p></details></div></div>
+<section class="sec" style="padding-top:20px"><h2>Pairs well with</h2><p class="mut">Chosen to match the style and weight of this piece.</p><div class="pairs">${pr.map(card).join("")}<div class="box g" style="margin:0;display:flex;flex-direction:column;justify-content:center;gap:8px"><h3>Complete the set</h3><p class="mut" style="font-size:.9rem">${set.map(x=>x.n).join(" + ")}</p><div class="big">${fm(setTot-setSave)}</div><small>You save ${fm(setSave)} on making charges</small><button class="btn" data-set="${p.id}">Add the set</button></div></div></section></div>
+<div class="sbar"><div><b>${fm(c.tot)}</b><br><small>${p.pu}K · ${p.w} g</small></div><div class="row"><button class="btn alt" data-try="${p.id}" style="padding:11px 16px">Try on</button><button class="btn" data-add="${p.id}" style="padding:11px 20px">Add to cart</button></div></div>`}
+function cartPage(){if(!cart.length)return `<div class="wrap empty"><h2 style="margin-bottom:10px">Your cart is empty</h2><p>Add a few pieces, then preview them on your photo or book a home try-on.</p><a class="btn" href="#/shop" style="margin-top:18px">Browse jewellery</a></div>`;
+const tot=cart.reduce((a,l)=>a+calc(get(l.id)).tot*l.q,0),g=cart.reduce((a,l)=>a+calc(get(l.id)).g*l.q,0),m=cart.reduce((a,l)=>a+calc(get(l.id)).m*l.q,0),t=tot-g-m;
+const sug=[...new Set(cart.flatMap(l=>get(l.id).pair))].filter(i=>!cart.some(l=>l.id==i)).slice(0,2).map(get);
+return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / Cart</div><h2 style="margin-bottom:18px">Your cart</h2><div class="cart"><div>${cart.map(l=>{const p=get(l.id);return `<div class="li"><a class="ph" href="#/p/${p.id}">${icon(p.c)}</a><div><h3><a href="#/p/${p.id}">${p.n}</a></h3><small>${p.pu}K · ${p.w} g${l.s?" · Size "+l.s:""}</small><div class="row" style="margin-top:8px"><span class="qty"><button data-q="${p.id}:-1" aria-label="Fewer">−</button><span>${l.q}</span><button data-q="${p.id}:1" aria-label="More">+</button></span><button class="lnk" data-try="${p.id}">Try on</button><button class="lnk" data-rm="${p.id}">Remove</button></div></div><b>${fm(calc(p).tot*l.q)}</b></div>`}).join("")}
+${sug.length?`<h3 style="margin:22px 0 10px">Complete the look</h3><div class="grid">${sug.map(card).join("")}</div>`:""}</div>
+<aside class="sum box" style="margin:0"><h3>Order summary</h3><table class="bk"><tr><td>Gold value</td><td>${fm(g)}</td></tr><tr><td>Making charges</td><td>${fm(m)}</td></tr><tr><td>GST</td><td>${fm(t)}</td></tr><tr><td>Total</td><td>${fm(tot)}</td></tr></table>
+<h3 style="font-size:1.1rem;margin-bottom:8px">How would you like it?</h3>
+<label class="opt"><input type="radio" name="mode" checked data-mode><span><b>Try at home first</b><br><small>Free. Pay only for what you keep, up to 5 pieces.</small></span></label>
+<label class="opt"><input type="radio" name="mode" data-mode><span><b>Deliver to keep</b><br><small>Insured delivery. 30-day exchange.</small></span></label>
+<div class="row" style="margin:6px 0 12px"><select aria-label="Slot"><option>Tomorrow, 11am–1pm</option><option>Tomorrow, 4pm–6pm</option><option>Saturday, 11am–1pm</option></select><input type="text" placeholder="Pincode" maxlength="6" inputmode="numeric" style="width:110px" aria-label="Pincode"></div>
+<button class="btn gold full" data-checkout>Continue to checkout</button><ul class="ticks"><li>BIS hallmarked, certificate included</li><li>Insured, open-box delivery</li><li>Secure payment</li></ul></aside></div></div>`}
+function previews(){return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / My previews</div><h2 style="margin-bottom:6px">My previews</h2><p class="mut" style="margin-bottom:20px">Try-on images you saved. Only you can see them.</p>${saved.length?`<div class="grid">${saved.map((s,i)=>{const p=get(s.id);return `<article class="card"><div class="ph">${icon(p.c)}<span class="badge">AI preview</span></div><div class="info"><h3>${p.n}</h3><small>${s.part} · ${s.d}</small><div class="row" style="margin-top:8px"><a class="btn alt" style="padding:8px 14px;font-size:.82rem" href="#/p/${p.id}">View piece</a><button class="btn alt" style="padding:8px 14px;font-size:.82rem" data-cast>Cast</button><button class="lnk" data-del="${i}">Delete</button></div></div></article>`}).join("")}</div>`:`<div class="empty"><h3>No saved previews yet</h3><p>Try on any piece and tap Save to my account.</p><a class="btn" href="#/shop" style="margin-top:14px">Browse jewellery</a></div>`}</div>`}
+/* ---------- try-on ---------- */
+function tryHTML(){const p=get(TF.id),parts=["Ear","Neck","Hand"];
+const left=TF.step==3?`<div class="cmp" id="cmp"><span class="drop" style="left:34%;top:47%;opacity:.0"></span><div class="after"><span class="drop"></span><span class="drop r"></span></div><span class="tag" style="top:14px;bottom:auto">AI preview · you vs with piece</span><input type="range" min="5" max="95" value="50" aria-label="Compare before and after" data-cmp></div>`:`<div class="ph" style="aspect-ratio:auto;min-height:340px;height:100%">${icon(p.c)}<span class="badge" style="background:var(--gold)">${p.n}</span></div>`;
+let side;if(TF.step==1)side=`<h3 id="tt">Try it on</h3><div class="seg" role="group" aria-label="Body part">${parts.map(x=>`<button data-part="${x}" aria-pressed="${TF.part==x}" ${x!=PART[p.c]?"disabled style='opacity:.4'":""}>${x}</button>`).join("")}</div><div class="upload">Upload a clear, well-lit photo<br>or use your camera<br><small>${TF.part=="Ear"?"Show your ear, hair tucked back":TF.part=="Neck"?"Face forward, neck and collarbone visible":"Hand flat, fingers apart"}</small></div><label class="note"><input type="checkbox" id="cons"> I agree my photo is used only to create this preview and is deleted when it finishes.</label><button class="btn gold" data-gen>Generate preview</button><p class="note">3 previews left today.</p>`;
+else if(TF.step==2)side=`<div style="margin:auto;text-align:center"><div class="spin"></div><b>Creating your preview…</b><p class="note">Usually takes under a minute.</p></div>`;
+else side=`<h3 id="tt">Your preview</h3><p class="mut" style="font-size:.9rem">Drag the slider to compare. Size and shade may differ from the real piece.</p><button class="btn" data-save>Save to my account</button><button class="btn alt" data-cast>Cast to TV</button><button class="btn alt" data-again>Try another photo</button><a class="btn alt" href="#/p/${p.id}" data-close>View ${p.n}</a>`;
+return `<div class="modal">${left}<div class="side">${side}<button class="lnk" data-close style="align-self:flex-start;margin-top:auto">Close</button></div></div>`}
+function openTry(id){TF={id,step:1,part:PART[get(id).c]};$("#tryon").innerHTML=tryHTML();$("#tryon").showModal()}
+/* ---------- router ---------- */
+function route(scroll=true){const h=location.hash.slice(1)||"/",[path,qs]=h.split("?"),q=new URLSearchParams(qs||"");
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+h));$("#nav").classList.remove("open");
+if(path=="/shop"){if(q.get("c"))F.cat=q.get("c");app.innerHTML=shop();upd()}
+else if(path.startsWith("/p/")){G=0;app.innerHTML=product(path.split("/")[2])}
+else if(path=="/cart")app.innerHTML=cartPage();else if(path=="/previews")app.innerHTML=previews();else app.innerHTML=home();
+if(scroll)scrollTo(0,0)}
+addEventListener("hashchange",()=>route());
+function add(id,q=1){const s=$("#sz")?.value,l=cart.find(x=>x.id==id&&x.s==s);l?l.q+=q:cart.push({id:+id,q,s});badge()}
+document.addEventListener("click",e=>{const t=e.target,d=a=>t.closest(`[${a}]`);let x;
+if(d("data-menu"))$("#nav").classList.toggle("open");
+if(x=d("data-try")){openTry(+x.dataset.try)}
+if(d("data-close"))$("#tryon").close();
+if(x=d("data-add")){add(x.dataset.add);toast("Added to cart · view cart from the bag icon")}
+if(x=d("data-set")){const p=get(x.dataset.set);[p.id,...p.pair].forEach(i=>add(i));toast("Set added to cart")}
+if(x=d("data-q")){const[i,n]=x.dataset.q.split(":"),l=cart.find(z=>z.id==i);l.q+=+n;if(l.q<1)cart=cart.filter(z=>z!=l);badge();route(false)}
+if(x=d("data-rm")){cart=cart.filter(z=>z.id!=x.dataset.rm);badge();route(false)}
+if(x=d("data-g")){G=+x.dataset.g;document.querySelectorAll(".th").forEach(b=>b.setAttribute("aria-pressed",b==x));$("#cap").textContent=x.dataset.t;$("#main").style.filter=`hue-rotate(${G*6}deg)`}
+if(x=d("data-cat")){F.cat=x.dataset.cat;upd()}
+if(x=d("data-rmf")){const[k,v]=x.dataset.rmf.split(":");if(k=="max")F.max=700000;else F[k]=F[k].filter(z=>z!=v);upd()}
+if(d("data-clear")){F={...F,pu:[],oc:[],max:700000,cat:"All"};upd()}
+if(d("data-fopen")){$("#fs").innerHTML=fpanel();upd();$("#fsheet").showModal()}
+if(d("data-fclose"))$("#fsheet").close();
+if(d("data-pin"))toast("Delivery in 3–5 days to this pincode (sample)");
+if(d("data-cast"))toast("Cast button opens the device picker (Cast SDK)");
+if(d("data-checkout"))toast("Checkout uses your existing APIs");
+if(x=d("data-part")){if(!x.disabled){TF.part=x.dataset.part;$("#tryon").innerHTML=tryHTML()}}
+if(d("data-gen")){if(!$("#cons").checked){toast("Please tick the consent box first");return}TF.step=2;$("#tryon").innerHTML=tryHTML();setTimeout(()=>{TF.step=3;$("#tryon").innerHTML=tryHTML()},1800)}
+if(d("data-again")){TF.step=1;$("#tryon").innerHTML=tryHTML()}
+if(d("data-save")&&t.closest("#tryon")){saved.unshift({id:TF.id,part:TF.part,d:new Date().toLocaleDateString("en-IN")});toast("Saved to My previews")}
+if(x=d("data-del")){saved.splice(+x.dataset.del,1);route(false)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.cmp!==undefined){$("#cmp").style.setProperty("--x",t.value+"%");return}
+const k=t.dataset.f;if(!k)return;if(t.type=="checkbox"){const a=F[k],i=a.indexOf(t.value);i<0?a.push(t.value):a.splice(i,1)}else F[k]=k=="max"?+t.value:t.value;upd()});
+route();
+</script>
+</body>
+</html>

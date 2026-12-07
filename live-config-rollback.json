@@ -1,0 +1,564 @@
+{
+  "takenAt": "2026-12-02T11:15:34.925Z",
+  "shopId": "6afefcfc84364815f1035168",
+  "slug": "shreenath-jewellers",
+  "note": "Plaintext shop key is never stored. Key rotation cannot be rolled back (old key is unrecoverable); rotate again instead.",
+  "shop": {
+    "_id": "6afefcfc84364815f1035168",
+    "name": "Shreenath Jewellers Shop",
+    "slug": "shreenath-jewellers",
+    "currency": "INR",
+    "allowedCurrencies": [
+      "INR"
+    ],
+    "timezone": "Asia/Kolkata",
+    "locale": "en",
+    "taxInclusive": false,
+    "status": "active",
+    "logoMediaId": "6afefdd784364815f10351a0",
+    "logoUrl": "https://shrinath-crm.ap-south-1.storage.onantryk.com/6afefcfc84364815f1035168/5f7a377c-005b-426a-8334-0e0f191aa7d9.jpg",
+    "adminDomains": [
+      "shreenath-jwellers-ecomm-admin.onantryk.com"
+    ],
+    "allowedOrigins": [],
+    "storefrontOrigin": "",
+    "publishableKeyPrefix": "pk_8ff03",
+    "auth": {
+      "googleClientId": ""
+    },
+    "staffRoles": {
+      "assignable": [
+        "catalog_manager",
+        "order_manager",
+        "vendor",
+        "shop_admin"
+      ]
+    },
+    "entitlements": {
+      "wishlist": true,
+      "refunds": false,
+      "discounts": false,
+      "shipping": false,
+      "tax": false,
+      "reviews": false,
+      "customerAccounts": true,
+      "googleLogin": true,
+      "guestCheckout": true,
+      "staffInvites": true,
+      "variants": true,
+      "subcategories": true,
+      "multiCurrency": false,
+      "multiImage": true,
+      "catalogCsv": false,
+      "dataExport": false,
+      "productQuestions": false,
+      "minimumOrder": false,
+      "tips": false,
+      "abandonedEmails": false,
+      "auditLog": false,
+      "manualOrders": true,
+      "marketplace": true,
+      "inventoryMode": "tracked",
+      "maxProducts": null,
+      "gateways": {
+        "stripe": false,
+        "paypal": false,
+        "razorpay": true,
+        "cashfree": true,
+        "manual": false
+      }
+    },
+    "shopSettings": {
+      "reviewsRequireApproval": true,
+      "allowCustomerReviews": true,
+      "showStaffBadge": false,
+      "showOutOfStock": true,
+      "lowStockThreshold": 5,
+      "enabledCurrencies": [
+        "INR"
+      ],
+      "minimumOrder": {
+        "enabled": false,
+        "amounts": []
+      },
+      "tips": {
+        "enabled": false,
+        "presetsBps": [
+          500,
+          1000,
+          1500
+        ],
+        "allowCustom": true
+      },
+      "abandonedEmails": {
+        "enabled": false,
+        "cartDelayHours": 4,
+        "checkoutDelayHours": 1,
+        "maxEmails": 2
+      },
+      "questionsRequireApproval": true
+    },
+    "adminTheme": {
+      "primary": "#4F46E5",
+      "primaryForeground": "#FFFFFF",
+      "secondary": "#F4F4F5",
+      "accent": "#EEF2FF",
+      "background": "#FAFAFA",
+      "foreground": "#18181B",
+      "muted": "#71717A",
+      "border": "#E4E4E7",
+      "destructive": "#DC2626",
+      "sidebar": "#18181B",
+      "sidebarForeground": "#E4E4E7",
+      "radius": "0.5rem",
+      "sidebarGradient": {
+        "from": "#8126D1",
+        "to": "#A450F3",
+        "angle": 135
+      },
+      "primaryGradient": {
+        "from": "#4F46E5",
+        "to": "#847EED",
+        "angle": 135
+      },
+      "backdropGradient": {
+        "from": "#F2E7FF",
+        "to": "#EEDEFF",
+        "angle": 135
+      }
+    },
+    "createdBy": "6afef972dfb5cee85f7765d7",
+    "deletedAt": null,
+    "createdAt": "2026-11-19T13:43:24.866Z",
+    "updatedAt": "2026-11-19T14:11:17.066Z",
+    "__v": 0
+  },
+  "products": [
+    {
+      "id": "6b05295ba9ed26c709f71dd0",
+      "title": "Chain",
+      "customFields": {}
+    },
+    {
+      "id": "6b097455a9ed26c709f75664",
+      "title": "Chain Earring",
+      "customFields": {}
+    },
+    {
+      "id": "6b097644a9ed26c709f75861",
+      "title": "Chain Earring 2",
+      "customFields": {}
+    },
+    {
+      "id": "6b097a6ba9ed26c709f7599a",
+      "title": "Chain Earring 3",
+      "customFields": {}
+    },
+    {
+      "id": "6b097ccaa9ed26c709f75ab7",
+      "title": "Chain Earring 4",
+      "customFields": {}
+    },
+    {
+      "id": "6b097d9ca9ed26c709f75b4d",
+      "title": "Chain Earring 5",
+      "customFields": {}
+    },
+    {
+      "id": "6b097e39a9ed26c709f75bc7",
+      "title": "Chain Earring 6",
+      "customFields": {}
+    },
+    {
+      "id": "6b097ed8a9ed26c709f75c35",
+      "title": "Chain Earring 7",
+      "customFields": {}
+    },
+    {
+      "id": "6b097f9ea9ed26c709f75d06",
+      "title": "Chain Earring 8",
+      "customFields": {}
+    },
+    {
+      "id": "6b0984eca9ed26c709f75e7b",
+      "title": "Chain Earring 9",
+      "customFields": {}
+    },
+    {
+      "id": "6b09856ca9ed26c709f75ec9",
+      "title": "Chain Earring 10",
+      "customFields": {}
+    },
+    {
+      "id": "6b09861ea9ed26c709f75f49",
+      "title": "Chain Earring 11",
+      "customFields": {}
+    },
+    {
+      "id": "6b098692a9ed26c709f75fdf",
+      "title": "Chain Earring 12",
+      "customFields": {}
+    },
+    {
+      "id": "6b098717a9ed26c709f76066",
+      "title": "Chain Earring 13",
+      "customFields": {}
+    },
+    {
+      "id": "6b0987b6a9ed26c709f7610d",
+      "title": "Chain Earring 14",
+      "customFields": {}
+    },
+    {
+      "id": "6b098852a9ed26c709f76198",
+      "title": "Chain Earring 15",
+      "customFields": {}
+    },
+    {
+      "id": "6b0988d3a9ed26c709f76216",
+      "title": "Chain Earring 16",
+      "customFields": {}
+    },
+    {
+      "id": "6b098937a9ed26c709f76294",
+      "title": "Chain Earring 17",
+      "customFields": {}
+    },
+    {
+      "id": "6b0989d1a9ed26c709f76302",
+      "title": "Chain Earring 18",
+      "customFields": {}
+    },
+    {
+      "id": "6b098c3fa9ed26c709f7646d",
+      "title": "Chain tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b098cc8a9ed26c709f764ee",
+      "title": "Chain tops 1",
+      "customFields": {}
+    },
+    {
+      "id": "6b098d44a9ed26c709f76584",
+      "title": "Chain tops 2",
+      "customFields": {}
+    },
+    {
+      "id": "6b098da4a9ed26c709f765e8",
+      "title": "Chain tops 3",
+      "customFields": {}
+    },
+    {
+      "id": "6b098e0ca9ed26c709f76647",
+      "title": "Chain tops 4",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a6ae1a9ed26c709f77061",
+      "title": "Chain tops 5",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a6b98a9ed26c709f770df",
+      "title": "Chain tops 6",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a6c6fa9ed26c709f77154",
+      "title": "Chain tops 7",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a76c2a9ed26c709f77254",
+      "title": "Chain tops 8",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a77d4a9ed26c709f77331",
+      "title": "Chain tops 9",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a78e8a9ed26c709f773cf",
+      "title": "Chain tops 10",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a7b1da9ed26c709f774a2",
+      "title": "Chain tops 11",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a7c70a9ed26c709f77580",
+      "title": "Chain tops 12",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a7d89a9ed26c709f7763b",
+      "title": "Chain tops 13",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a7e14a9ed26c709f776a3",
+      "title": "Chain tops 14",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a7ef0a9ed26c709f7777e",
+      "title": "Chain tops 15",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a7fa6a9ed26c709f77808",
+      "title": "Chain tops 16",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a8083a9ed26c709f778a0",
+      "title": "Chain tops 17",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a819ba9ed26c709f77924",
+      "title": "Chain tops 18",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a823da9ed26c709f77987",
+      "title": "Chain tops 19",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a8c17a9ed26c709f77bfb",
+      "title": "Kalkatti tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a8ce5a9ed26c709f77c84",
+      "title": "Kalkatti tops 1",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a8d42a9ed26c709f77ce1",
+      "title": "Kalkatti tops 2",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a8dcaa9ed26c709f77d50",
+      "title": "Kalkatti tops 3",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a8e3aa9ed26c709f77da9",
+      "title": "Kalkatti tops 4",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a8f4ca9ed26c709f77e1a",
+      "title": "Kalkatti tops 5",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a94e9a9ed26c709f77f10",
+      "title": "Kalkatti tops 6",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a9575a9ed26c709f77f70",
+      "title": "Kalkatti tops 7",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a9afaa9ed26c709f78281",
+      "title": "Casting tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a9bf3a9ed26c709f78330",
+      "title": "Casting tops 1",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a9c9aa9ed26c709f783b8",
+      "title": "Casting tops 2",
+      "customFields": {}
+    },
+    {
+      "id": "6b0abb5ba9ed26c709f78643",
+      "title": "Casting tops 4",
+      "customFields": {}
+    },
+    {
+      "id": "6b0abbe9a9ed26c709f786a9",
+      "title": "Casting tops 5",
+      "customFields": {}
+    },
+    {
+      "id": "6b0abcb2a9ed26c709f78713",
+      "title": "Casting tops 6",
+      "customFields": {}
+    },
+    {
+      "id": "6b0abd9aa9ed26c709f787c6",
+      "title": "Casting tops 7",
+      "customFields": {}
+    },
+    {
+      "id": "6b0abe69a9ed26c709f78851",
+      "title": "Casting tops 8",
+      "customFields": {}
+    },
+    {
+      "id": "6b0ac02ea9ed26c709f789da",
+      "title": "J Tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b0ac0dba9ed26c709f78a60",
+      "title": "J Tops 1",
+      "customFields": {}
+    },
+    {
+      "id": "6b0ac50ba9ed26c709f78b7b",
+      "title": "J Tops 2",
+      "customFields": {}
+    },
+    {
+      "id": "6b0ac5c1a9ed26c709f78c14",
+      "title": "J Tops 4",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bf8b0a9ed26c709f7987e",
+      "title": "J Tops 5",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bf98ca9ed26c709f798f2",
+      "title": "J Tops 6",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bfa36a9ed26c709f7998d",
+      "title": "J Tops 7",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bfa82a9ed26c709f799d4",
+      "title": "J Tops 8",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bfacba9ed26c709f79a1d",
+      "title": "J Tops 9",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bfb08a9ed26c709f79a64",
+      "title": "J Tops 10",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bfb41a9ed26c709f79ac8",
+      "title": "J Tops 11",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bff32a9ed26c709f79cac",
+      "title": "Batan Tops 1",
+      "customFields": {}
+    },
+    {
+      "id": "6b0bfffda9ed26c709f79d21",
+      "title": "Batan Tops 2",
+      "customFields": {}
+    },
+    {
+      "id": "6b0c00b3a9ed26c709f79dab",
+      "title": "Batan Tops 3",
+      "customFields": {}
+    },
+    {
+      "id": "6b0c0132a9ed26c709f79e1c",
+      "title": "Batan Tops 4",
+      "customFields": {}
+    },
+    {
+      "id": "6b0c01ada9ed26c709f79e80",
+      "title": "Batan Tops 5",
+      "customFields": {}
+    },
+    {
+      "id": "6b0c0253a9ed26c709f79ee1",
+      "title": "Batan Tops 6",
+      "customFields": {}
+    },
+    {
+      "id": "6b0c030aa9ed26c709f79f3d",
+      "title": "Batan Tops 7",
+      "customFields": {}
+    }
+  ],
+  "categories": [
+    {
+      "id": "6b0bfc3da9ed26c709f79bf0",
+      "name": "Batan Tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b0a997da9ed26c709f781ad",
+      "name": "Casting tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b05272ba9ed26c709f71cdc",
+      "name": "Chain",
+      "customFields": {}
+    },
+    {
+      "id": "6b095d5ea9ed26c709f74ab7",
+      "name": "Earring",
+      "customFields": {}
+    },
+    {
+      "id": "6b098b91a9ed26c709f763b5",
+      "name": "Fancy Tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b0abfd2a9ed26c709f789a8",
+      "name": "J Tops",
+      "customFields": {}
+    },
+    {
+      "id": "6b096280a9ed26c709f74eed",
+      "name": "Kalkatti tops",
+      "customFields": {}
+    }
+  ],
+  "customFieldDefinitions": [
+    {
+      "_id": "6b0d7112a9ed26c709f7ade7",
+      "shopId": "6afefcfc84364815f1035168",
+      "entityType": "product",
+      "key": "karat",
+      "label": "Karat",
+      "description": "",
+      "type": "number",
+      "options": [],
+      "required": true,
+      "position": 0,
+      "isPublic": true,
+      "categoryIds": [],
+      "deletedAt": null,
+      "createdAt": "2026-11-30T12:50:26.164Z",
+      "updatedAt": "2026-11-30T12:50:26.164Z",
+      "__v": 0
+    }
+  ],
+  "rates": [],
+  "rules": [],
+  "shippingZones": [],
+  "shippingMethods": []
+}
