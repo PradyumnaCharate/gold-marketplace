@@ -9,11 +9,13 @@ export interface ApiFailure {
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; error: ApiFailure };
 
 /** One way to talk to our own route handlers: never throws, always the same shape. */
-export async function bff<T = unknown>(url: string, init: { method?: string; body?: unknown } = {}): Promise<ApiResult<T>> {
+export async function bff<T = unknown>(url: string, init: { method?: string; body?: unknown; headers?: Record<string, string> } = {}): Promise<ApiResult<T>> {
   try {
+    const headers: Record<string, string> = { ...(init.headers || {}) };
+    if (init.body !== undefined) headers["Content-Type"] = "application/json";
     const res = await fetch(url, {
       method: init.method || "GET",
-      headers: init.body !== undefined ? { "Content-Type": "application/json" } : undefined,
+      headers: Object.keys(headers).length ? headers : undefined,
       body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
       cache: "no-store",
       credentials: "same-origin",

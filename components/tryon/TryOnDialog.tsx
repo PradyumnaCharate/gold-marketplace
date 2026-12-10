@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import type { BodyPart, SavedPreview, TryOnJobView, TryOnQuota } from "@/lib/types";
 import { preparePhoto, type Prepared } from "@/lib/tryon/image";
 import { createError, FAIL_REASONS, PART_LABEL, TIPS } from "@/lib/tryon/messages";
+import { removeTryonToken, saveTryonSession, saveTryonToken, tryonHeaders } from "@/lib/tryon/storage";
 import { LoginLink } from "../auth/LoginLink";
 import { CastButton } from "../cast/CastButton";
 
@@ -90,7 +91,11 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
   useEffect(() => {
     if (!open) return;
     let alive = true;
-    void bff<TryOnQuota>("/api/tryon/quota").then((r) => alive && r.ok && setQuota(r.data));
+    void bff<TryOnQuota & { sessionId?: string }>("/api/tryon/quota", { headers: tryonHeaders() }).then((r) => {
+      if (!alive || !r.ok) return;
+      saveTryonSession(r.data.sessionId);
+      setQuota(r.data);
+    });
     void import("@/lib/tryon/vision").then((v) => v.warmUp(part)); // the model downloads while the shopper picks a photo
     return () => {
       alive = false;
@@ -102,7 +107,7 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
       const token = ++run.current;
       const t0 = Date.now();
       while (run.current === token) {
-        const r = await bff<TryOnJobView>(`/api/tryon/${id}`);
+        const r = await bff<TryOnJobView>(`/api/tryon/${id}`, { headers: tryonHeaders(id) });
         if (run.current !== token) return;
         if (!r.ok) {
           setMsg({ text: r.error.code === "NOT_FOUND" ? "This preview is no longer available. Please create a new one." : createError(r.error.code).text, quick: true });
@@ -198,7 +203,7 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
     fd.set("bodyPart", part);
     fd.set("consent", "true");
     fd.set("keepPhoto", keep ? "true" : "false");
-    const r = await fetch("/api/tryon", { method: "POST", body: fd, credentials: "same-origin", cache: "no-store" })
+    const r = await fetch("/api/tryon", { method: "POST", body: fd, headers: tryonHeaders(), credentials: "same-origin", cache: "no-store" })
       .then((x) => x.json())
       .catch(() => null);
     if (!r || r.error) {
@@ -206,6 +211,8 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
       setPhase("form");
       return;
     }
+    saveTryonToken(r.data.jobId, r.data.token);
+    saveTryonSession(r.data.sessionId);
     setQuota((q) => ({ remaining: r.data.remaining, limit: r.data.limit, resetsAt: r.data.resetsAt ?? q?.resetsAt ?? "" }));
     void poll(r.data.jobId);
   };
@@ -237,7 +244,10 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
     const id = job?.id;
     stopPolling();
     setPhase("form");
-    if (id) await bff(`/api/tryon/${id}`, { method: "DELETE" });
+    if (id) {
+      await bff(`/api/tryon/${id}`, { method: "DELETE", headers: tryonHeaders(id) });
+      removeTryonToken(id);
+    }
     setJob(null);
   };
 
@@ -245,7 +255,8 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
     const id = job?.id;
     if (!id) return;
     setBusy(true);
-    await bff(`/api/tryon/${id}`, { method: "DELETE" });
+    await bff(`/api/tryon/${id}`, { method: "DELETE", headers: tryonHeaders(id) });
+    removeTryonToken(id);
     setBusy(false);
     reset();
     toast("Preview deleted.");
@@ -256,7 +267,7 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
     if (!customer) return;
     if (!saveConsent) return setMsg({ text: "Please tick the box to agree to keep this preview in your account.", quick: false });
     setBusy(true);
-    const r = await bff<SavedPreview>(`/api/tryon/${job.id}/save`, { method: "POST", body: { saveConsent: true } });
+    const r = await bff<SavedPreview>(`/api/tryon/${job.id}/save`, { method: "POST", body: { saveConsent: true }, headers: tryonHeaders(job.id) });
     setBusy(false);
     if (!r.ok) {
       setMsg({ text: r.error.code === "SAVED_LIMIT" ? r.error.message : "We could not save the preview. Please try again.", quick: false });

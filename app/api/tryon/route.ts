@@ -54,6 +54,6 @@ export const POST = route({}, async ({ req, authed }) => {
   form.set("keepPhoto", f.keepPhoto);
   if (f.reuseJobId) form.set("reuseJobId", f.reuseJobId);
   const created = await authed((a) => sf<Created>("/tryon", { method: "POST", form, accessToken: a, tryonSession: tryonSession(req), tryonToken: f.reuseJobId ? tryonToken(req, f.reuseJobId) : undefined }), false);
-  const { token, sessionId, ...data } = created;
-  return { data, status: 201, cookies: (res: NextResponse) => rememberTryon(req, res, { sessionId, jobId: created.jobId, token }) };
+  const { token, sessionId } = created;
+  return { data: created, status: 201, cookies: (res: NextResponse) => rememberTryon(req, res, { sessionId, jobId: created.jobId, token }) };
 });

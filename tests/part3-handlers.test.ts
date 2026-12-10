@@ -26,15 +26,13 @@ const form = (fields: Record<string, string>, photo = true) => {
 beforeEach(() => sfMock.mockReset());
 
 describe("try-on handlers", () => {
-  it("creates a job: the job token and guest session go to httpOnly cookies, never into the response", async () => {
+  it("creates a job: returns token/session for client storage and also sets fallback cookies", async () => {
     const { POST } = await import("@/app/api/tryon/route");
     sfMock.mockResolvedValue({ jobId: OID, token: TOKEN, status: "queued", cacheHit: false, remaining: 4, limit: 5, resetsAt: "x", sessionId: "a".repeat(32) });
     const res = await POST(form({ productId: OID, bodyPart: "ear", consent: "true" }), rc({}));
     const body = await res.json();
     expect(res.status).toBe(201);
-    expect(JSON.stringify(body)).not.toContain(TOKEN);
-    expect(JSON.stringify(body)).not.toContain("a".repeat(32));
-    expect(body.data).toMatchObject({ jobId: OID, remaining: 4 });
+    expect(body.data).toMatchObject({ jobId: OID, token: TOKEN, sessionId: "a".repeat(32), remaining: 4 });
     const cookies = res.headers.getSetCookie().join("\n");
     expect(cookies).toMatch(/gf_tryon=.*HttpOnly/i);
     expect(cookies).toMatch(/gf_tryon_s=a{32}.*HttpOnly/i);
@@ -63,6 +61,15 @@ describe("try-on handlers", () => {
     expect(sfMock.mock.calls[0][1]).toMatchObject({ tryonToken: TOKEN, tryonSession: "b".repeat(32) });
     expect(body.data.resultUrl).toBe(`/api/tryon/file/${TOKEN}`);
     expect(JSON.stringify(body)).not.toContain("backend");
+  });
+  it("polls with X-Tryon-Token and X-Tryon-Session headers even without cookies", async () => {
+    const { GET } = await import("@/app/api/tryon/[jobId]/route");
+    sfMock.mockResolvedValue({ jobId: OID, status: "done", reason: null, bodyPart: "ear", resultUrl: `http://backend:4000/api/storefront/tryon/files/${TOKEN}`, remaining: 3 });
+    const req = new NextRequest(`${ORIGIN}/api/tryon/${OID}`, { headers: { "x-tryon-token": TOKEN, "x-tryon-session": "c".repeat(32) } });
+    const res = await GET(req, rc({ jobId: OID }));
+    const body = await res.json();
+    expect(sfMock.mock.calls[0][1]).toMatchObject({ tryonToken: TOKEN, tryonSession: "c".repeat(32) });
+    expect(body.data.resultUrl).toBe(`/api/tryon/file/${TOKEN}`);
   });
   it("a malformed job id never reaches the backend", async () => {
     const { GET } = await import("@/app/api/tryon/[jobId]/route");
