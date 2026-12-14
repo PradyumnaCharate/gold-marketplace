@@ -2,15 +2,19 @@
 
 const TOKENS_KEY = "gf_tryon_tokens";
 const SESSION_KEY = "gf_tryon_session";
+const PREFS_KEY = "gf_tryon_prefs";
 const TOKEN_TTL_MS = 48 * 60 * 60 * 1000; // 48 hours
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+const PREFS_TTL_MS = 365 * 24 * 60 * 60 * 1000; // 1 year
 const MAX_TOKENS = 8;
 
 type TokenEntry = { token: string; expiresAt: number };
 type SessionEntry = { id: string; expiresAt: number };
+type PrefsEntry = { consent: boolean; keep: boolean; expiresAt: number };
 
 const memTokens = new Map<string, TokenEntry>();
 let memSession: SessionEntry | null = null;
+let memPrefs: PrefsEntry | null = null;
 
 function readStorage<T>(key: string): T | null {
   try {
@@ -97,6 +101,27 @@ export function getTryonSession(): string | undefined {
     if (stored) window.localStorage.removeItem(SESSION_KEY);
   } catch {}
   return undefined;
+}
+
+export function saveTryonPrefs(prefs: { consent: boolean; keep: boolean }, ttlMs = PREFS_TTL_MS) {
+  const entry: PrefsEntry = { consent: !!prefs.consent, keep: !!prefs.keep, expiresAt: Date.now() + ttlMs };
+  memPrefs = entry;
+  writeStorage(PREFS_KEY, entry);
+}
+
+export function getTryonPrefs(): { consent: boolean; keep: boolean } | null {
+  const now = Date.now();
+  if (memPrefs && memPrefs.expiresAt > now) return { consent: memPrefs.consent, keep: memPrefs.keep };
+  memPrefs = null;
+  const stored = readStorage<PrefsEntry>(PREFS_KEY);
+  if (stored && typeof stored.consent === "boolean" && typeof stored.keep === "boolean" && typeof stored.expiresAt === "number" && stored.expiresAt > now) {
+    memPrefs = stored;
+    return { consent: stored.consent, keep: stored.keep };
+  }
+  try {
+    if (stored) window.localStorage.removeItem(PREFS_KEY);
+  } catch {}
+  return null;
 }
 
 export function tryonHeaders(jobId?: string): Record<string, string> {

@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 import type { BodyPart, SavedPreview, TryOnJobView, TryOnQuota } from "@/lib/types";
 import { preparePhoto, type Prepared } from "@/lib/tryon/image";
 import { createError, FAIL_REASONS, PART_LABEL, TIPS } from "@/lib/tryon/messages";
-import { removeTryonToken, saveTryonSession, saveTryonToken, tryonHeaders } from "@/lib/tryon/storage";
+import { getTryonPrefs, removeTryonToken, saveTryonPrefs, saveTryonSession, saveTryonToken, tryonHeaders } from "@/lib/tryon/storage";
 import { LoginLink } from "../auth/LoginLink";
 import { CastButton } from "../cast/CastButton";
 
@@ -59,6 +59,8 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
   const [keep, setKeep] = useState(false);
+  const [prefsSaved, setPrefsSaved] = useState(false);
+  const [editingPrefs, setEditingPrefs] = useState(false);
   const [msg, setMsg] = useState<{ text: string; quick: boolean } | null>(null);
   const [quota, setQuota] = useState<TryOnQuota | null>(null);
   const [job, setJob] = useState<{ id: string; resultUrl: string | null } | null>(null);
@@ -88,10 +90,17 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
   useEffect(() => () => void (quickUrl && URL.revokeObjectURL(quickUrl)), [quickUrl]);
   useEffect(() => stopPolling, [stopPolling]);
 
-  // remaining tries
+  // remaining tries + remembered consent preferences
   useEffect(() => {
     if (!open) return;
     let alive = true;
+    const savedPrefs = getTryonPrefs();
+    if (savedPrefs?.consent) {
+      setConsent(true);
+      setKeep(savedPrefs.keep);
+      setPrefsSaved(true);
+      setEditingPrefs(false);
+    }
     void bff<TryOnQuota & { sessionId?: string }>("/api/tryon/quota", { headers: tryonHeaders() }).then((r) => {
       if (!alive || !r.ok) return;
       saveTryonSession(r.data.sessionId);
@@ -198,6 +207,9 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
     const c = await check();
     if (!c) return;
     setPhase("sending");
+    saveTryonPrefs({ consent: true, keep });
+    setPrefsSaved(true);
+    setEditingPrefs(false);
     const fd = new FormData();
     fd.set("photo", prepared.blob, "photo.jpg");
     fd.set("productId", product.id);
@@ -358,14 +370,25 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
                     <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} disabled={waiting} />
                   </label>
                 </div>
-                <label className="chk">
-                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} disabled={waiting} />
-                  <span>I agree that my photo is used only to create this preview and is deleted within 24 hours.</span>
-                </label>
-                <label className="chk">
-                  <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} disabled={waiting} />
-                  <span>Keep my photo for 24 hours so I can try more pieces.</span>
-                </label>
+                {prefsSaved && !editingPrefs ? (
+                  <p className="mut small">
+                    Photo consent saved{keep ? " (photo kept for 24 hours)" : ""}.{" "}
+                    <button type="button" className="lnk" onClick={() => setEditingPrefs(true)} disabled={waiting}>
+                      Change
+                    </button>
+                  </p>
+                ) : (
+                  <>
+                    <label className="chk">
+                      <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} disabled={waiting} />
+                      <span>I agree that my photo is used only to create this preview and is deleted within 24 hours.</span>
+                    </label>
+                    <label className="chk">
+                      <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} disabled={waiting} />
+                      <span>Keep my photo for 24 hours so I can try more pieces.</span>
+                    </label>
+                  </>
+                )}
                 {aiLeft && <p className="mut">{aiLeft}</p>}
                 <div className="btns">
                   <button type="button" className="btn gold" onClick={createAi} disabled={!prepared || waiting || (quota?.remaining === 0)}>
