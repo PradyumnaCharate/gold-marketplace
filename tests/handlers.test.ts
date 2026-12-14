@@ -65,11 +65,13 @@ describe("google sign-in route handler (mocked backend)", () => {
 });
 
 describe("login handler", () => {
-  it("never puts tokens in the response body", async () => {
+  it("returns session tokens for client storage and sets fallback cookies", async () => {
     const { POST } = await import("@/app/api/auth/login/route");
     sfMock.mockImplementation(async (path: string) => (path === "/auth/login" ? { accessToken: "AT-SECRET", refreshToken: "RT-SECRET", customer: { id: "c" } } : {}));
     const res = await POST(req("/api/auth/login", { body: { email: "a@b.co", password: "x" } }));
-    expect(await res.text()).not.toMatch(/SECRET/);
+    const body = await res.json();
+    expect(body.data.session).toEqual({ accessToken: "AT-SECRET", refreshToken: "RT-SECRET" });
+    expect(setCookies(res).some((c) => c.startsWith("gf_at=AT-SECRET"))).toBe(true);
   });
   it("wrong password is HTTP 200 with the API message; rate limit text is plain", async () => {
     const { POST } = await import("@/app/api/auth/login/route");

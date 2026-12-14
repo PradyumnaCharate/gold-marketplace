@@ -47,21 +47,43 @@ const gate = createRefreshGate<SessionTokens>(async (rt) => {
 /** Logout: nothing cached may outlive the revoked session. */
 export const forgetRefreshes = () => gate.reset();
 
-const baseCookie = { sameSite: "lax" as const, secure: IS_PROD, path: "/" };
+const isSecureReq = (req?: NextRequest) => {
+  if (req) {
+    const proto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+    if (proto) return proto === "https";
+    return req.nextUrl.protocol === "https:";
+  }
+  return IS_PROD;
+};
+const baseCookie = (req?: NextRequest) => ({ sameSite: "lax" as const, secure: isSecureReq(req), path: "/" });
 
-export function setSessionCookies(res: NextResponse, t: SessionTokens) {
-  res.cookies.set(AT, t.accessToken, { ...baseCookie, httpOnly: true, maxAge: ACCESS_MAX_AGE });
-  res.cookies.set(RT, t.refreshToken, { ...baseCookie, httpOnly: true, maxAge: REFRESH_MAX_AGE });
-  res.cookies.set(FLAG, "1", { ...baseCookie, httpOnly: false, maxAge: REFRESH_MAX_AGE });
+export function readAccessToken(req: NextRequest): string | undefined {
+  const auth = req.headers.get("authorization");
+  if (auth && /^Bearer\s+\S+/i.test(auth)) return auth.replace(/^Bearer\s+/i, "").trim();
+  return req.cookies.get(AT)?.value;
 }
 
-export function clearSessionCookies(res: NextResponse) {
-  for (const n of [AT, RT, FLAG]) res.cookies.set(n, "", { ...baseCookie, httpOnly: n !== FLAG, maxAge: 0 });
+export function readRefreshToken(req: NextRequest): string | undefined {
+  const header = req.headers.get("x-refresh-token")?.trim();
+  if (header) return header;
+  return req.cookies.get(RT)?.value;
 }
 
-export function applyEffect(res: NextResponse, effect: Effect) {
-  if (effect.set) setSessionCookies(res, effect.set);
-  else if (effect.clear) clearSessionCookies(res);
+export function setSessionCookies(res: NextResponse, t: SessionTokens, req?: NextRequest) {
+  const opts = baseCookie(req);
+  res.cookies.set(AT, t.accessToken, { ...opts, httpOnly: true, maxAge: ACCESS_MAX_AGE });
+  res.cookies.set(RT, t.refreshToken, { ...opts, httpOnly: true, maxAge: REFRESH_MAX_AGE });
+  res.cookies.set(FLAG, "1", { ...opts, httpOnly: false, maxAge: REFRESH_MAX_AGE });
+}
+
+export function clearSessionCookies(res: NextResponse, req?: NextRequest) {
+  const opts = baseCookie(req);
+  for (const n of [AT, RT, FLAG]) res.cookies.set(n, "", { ...opts, httpOnly: n !== FLAG, maxAge: 0 });
+}
+
+export function applyEffect(res: NextResponse, effect: Effect, req?: NextRequest) {
+  if (effect.set) setSessionCookies(res, effect.set, req);
+  else if (effect.clear) clearSessionCookies(res, req);
 }
 
 /**
@@ -70,8 +92,8 @@ export function applyEffect(res: NextResponse, effect: Effect) {
  * required=false runs the call anonymously when there is no usable session.
  */
 export async function runAuthed<T>(req: NextRequest, effect: Effect, fn: (access?: string) => Promise<T>, required: boolean): Promise<T> {
-  let at = req.cookies.get(AT)?.value;
-  const rt = req.cookies.get(RT)?.value;
+  let at = readAccessToken(req);
+  const rt = readRefreshToken(req);
   const refresh = async (): Promise<string | undefined> => {
     if (!rt) return undefined;
     const t = await gate(rt);

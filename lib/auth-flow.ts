@@ -9,9 +9,13 @@ export async function sessionOut(req: NextRequest, s: SessionTokens): Promise<Ou
   const claimed = await claimGuestCart(req, s.accessToken);
   const cartId = readCartCookies(req).id;
   return {
-    data: { customer: s.customer ?? null, cartClaimed: claimed === "claimed" },
+    data: {
+      customer: s.customer ?? null,
+      cartClaimed: claimed === "claimed",
+      session: { accessToken: s.accessToken, refreshToken: s.refreshToken },
+    },
     cookies: (res) => {
-      setSessionCookies(res, s);
+      setSessionCookies(res, s, req);
       if (claimed === "claimed" && cartId) writeCartCookies(res, cartId, null);
     },
   };

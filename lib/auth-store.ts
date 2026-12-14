@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
 import { bff } from "./client";
+import { clearAuthSession, hasAuthSession } from "./auth-storage";
 import type { Customer, WishlistItem } from "./types";
 import { useStore } from "./store";
 
@@ -40,7 +41,7 @@ export const useAuth = create<AuthState>((set, get) => ({
   async init() {
     if (initStarted) return;
     initStarted = true;
-    if (!hasFlag()) {
+    if (!hasFlag() && !hasAuthSession()) {
       set({ loaded: true });
       return;
     }
@@ -52,6 +53,7 @@ export const useAuth = create<AuthState>((set, get) => ({
   },
   async logout() {
     const r = await bff("/api/auth/logout", { method: "POST" });
+    clearAuthSession();
     set({ customer: null, wish: {}, wishLoaded: false });
     void useStore.getState().refresh();
     return r.ok;

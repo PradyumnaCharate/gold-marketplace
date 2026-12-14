@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Camera, ImagePlus, X } from "lucide-react";
 import { bff } from "@/lib/client";
+import { authHeaders } from "@/lib/auth-storage";
 import { useAuth } from "@/lib/auth-store";
 import { useFlags } from "@/lib/flags";
 import { useStore } from "@/lib/store";
@@ -203,7 +204,7 @@ export function TryOnDialog({ product, open, onClose, resumeJobId }: { product: 
     fd.set("bodyPart", part);
     fd.set("consent", "true");
     fd.set("keepPhoto", keep ? "true" : "false");
-    const r = await fetch("/api/tryon", { method: "POST", body: fd, headers: tryonHeaders(), credentials: "same-origin", cache: "no-store" })
+    const r = await fetch("/api/tryon", { method: "POST", body: fd, headers: { ...authHeaders(), ...tryonHeaders() }, credentials: "same-origin", cache: "no-store" })
       .then((x) => x.json())
       .catch(() => null);
     if (!r || r.error) {
